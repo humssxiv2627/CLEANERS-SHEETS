@@ -1,0 +1,529 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUMSS XIV Monitoring Sheet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f4f9;
+  color: #202b3c;
+}
+
+header {
+  background: #142b4a;
+  color: white;
+  padding: 18px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+header p {
+  margin-top: 5px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(145deg, #10233e, #24527a);
+  color: white;
+}
+
+.logo {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: white;
+  padding: 8px;
+  margin-bottom: 25px;
+}
+
+.cover h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.cover p {
+  color: #dce8f5;
+  margin-bottom: 25px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.start-btn {
+  background: #e9b949;
+  color: #142b4a;
+}
+
+.main {
+  display: none;
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section-title {
+  margin: 20px 0 15px;
+  color: #142b4a;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 15px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+.save-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: #142b4a;
+  color: white;
+}
+
+.back-btn {
+  background: #e2e8f0;
+  color: #142b4a;
+  margin-bottom: 15px;
+}
+
+.status {
+  text-align: center;
+  padding: 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+  font-size: 13px;
+}
+
+th, td {
+  border: 1px solid #dce3ec;
+  padding: 11px;
+  text-align: center;
+}
+
+th {
+  background: #142b4a;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #f5f7fa;
+}
+
+.count {
+  background: #e8eef6;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+  padding: 25px;
+}
+
+@media(max-width: 600px) {
+  .cover h1 {
+    font-size: 25px;
+  }
+
+  .main {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER PAGE -->
+<section class="cover" id="cover">
+
+<img src="logo.png" class="logo"
+alt="HUMSS XIV Logo"
+onerror="this.style.display='none'">
+
+<h1>HUMSS XIV</h1>
+<h2>MONITORING SHEET</h2>
+
+<p>Official Classroom Cleaning and Monitoring Records</p>
+
+<button class="start-btn" onclick="openMonitoring()">
+GET STARTED
+</button>
+
+<p style="margin-top:35px;font-size:12px;">
+© 2026 HUMSS XIV
+</p>
+
+</section>
+
+
+<!-- MAIN WEBSITE -->
+<main class="main" id="main">
+
+<header style="margin:-20px -20px 20px;">
+<h1>HUMSS XIV</h1>
+<p>MONITORING SHEET</p>
+</header>
+
+<button class="back-btn" onclick="goHome()">
+← Back to Cover
+</button>
+
+<h2 class="section-title">Monitoring Form</h2>
+
+<div class="card">
+
+<form id="monitoringForm">
+
+<label for="cleaners">CLEANERS</label>
+<select id="cleaners" required>
+<option value="">Select Day</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+</select>
+
+<label for="date">DATE</label>
+<input type="date" id="date" required>
+
+<label for="rags">NO. OF RAGS</label>
+<input type="number" id="rags" min="0" step="1"
+placeholder="Enter number of rags" required>
+
+<label for="floorwax">NO. OF FLOORWAX</label>
+<input type="number" id="floorwax" min="0" step="1"
+placeholder="Enter number of floorwax" required>
+
+<label for="sacks">NO. OF SACKS</label>
+<input type="number" id="sacks" min="0" step="1"
+placeholder="Enter number of sacks" required>
+
+<label for="group">GROUP WHO COLLABORATE</label>
+<select id="group" required>
+<option value="">Select Day</option>
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>None</option>
+</select>
+
+<button type="submit" class="save-btn" id="saveBtn">
+SAVE MONITORING RECORD
+</button>
+
+</form>
+
+<div class="status" id="formStatus">
+Connect to Firebase to save records.
+</div>
+
+</div>
+
+
+<h2 class="section-title">Monitoring Records</h2>
+
+<div class="count" id="totalRecords">
+Total Records: 0
+</div>
+
+<div class="card table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Cleaners</th>
+<th>Date</th>
+<th>No. Rags</th>
+<th>No. Floorwax</th>
+<th>No. Sacks</th>
+<th>Group Who Collaborate</th>
+</tr>
+</thead>
+
+<tbody id="recordsTable">
+<tr>
+<td colspan="6">Loading records...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+<footer>
+HUMSS XIV MONITORING SYSTEM | 2026
+</footer>
+
+</main>
+
+
+<script type="module">
+
+// FIREBASE IMPORTS
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+onSnapshot,
+Timestamp
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+// FIREBASE CONFIGURATION
+// REPLACE WITH YOUR ACTUAL FIREBASE CONFIG
+
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+projectId: "YOUR_PROJECT_ID",
+storageBucket: "YOUR_STORAGE_BUCKET",
+messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+appId: "YOUR_APP_ID"
+};
+
+
+// INITIALIZE FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const monitoringCollection = collection(db, "monitoring");
+
+
+// OPEN MONITORING PAGE
+window.openMonitoring = function() {
+document.getElementById("cover").style.display = "none";
+document.getElementById("main").style.display = "block";
+};
+
+
+// RETURN TO COVER
+window.goHome = function() {
+document.getElementById("main").style.display = "none";
+document.getElementById("cover").style.display = "flex";
+};
+
+
+// TODAY'S DATE
+document.getElementById("date").value =
+new Date().toLocaleDateString("en-CA");
+
+
+// SAVE RECORD
+const form = document.getElementById("monitoringForm");
+const saveBtn = document.getElementById("saveBtn");
+const formStatus = document.getElementById("formStatus");
+
+form.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const cleaners = document.getElementById("cleaners").value;
+const date = document.getElementById("date").value;
+const rags = Number(document.getElementById("rags").value);
+const floorwax = Number(document.getElementById("floorwax").value);
+const sacks = Number(document.getElementById("sacks").value);
+const group = document.getElementById("group").value;
+
+if (!date || !cleaners || !group) {
+formStatus.textContent = "Please complete all fields.";
+return;
+}
+
+if (![rags, floorwax, sacks].every(
+n => Number.isSafeInteger(n) && n >= 0
+)) {
+formStatus.textContent = "Please enter valid whole numbers.";
+return;
+}
+
+saveBtn.disabled = true;
+saveBtn.textContent = "SAVING...";
+formStatus.textContent = "Saving your record...";
+
+try {
+
+await addDoc(monitoringCollection, {
+
+cleaners: cleaners,
+
+date: Timestamp.fromDate(
+new Date(date + "T12:00:00")
+),
+
+no_rags: rags,
+no_floorwax: floorwax,
+no_sacks: sacks,
+
+group_who_collaborate: group
+
+});
+
+formStatus.textContent = "Record successfully saved!";
+form.reset();
+
+document.getElementById("date").value =
+new Date().toLocaleDateString("en-CA");
+
+} catch(error) {
+
+console.error(error);
+
+formStatus.textContent =
+"Unable to save. Check your Firebase configuration and database rules.";
+
+} finally {
+
+saveBtn.disabled = false;
+saveBtn.textContent = "SAVE MONITORING RECORD";
+
+}
+
+});
+
+
+// DISPLAY RECORDS IN REAL TIME
+const recordsTable = document.getElementById("recordsTable");
+const totalRecords = document.getElementById("totalRecords");
+
+onSnapshot(monitoringCollection, (snapshot) => {
+
+recordsTable.innerHTML = "";
+
+const records = snapshot.docs.map(doc => doc.data());
+
+records.sort((a, b) => {
+const dateA = a.date?.toMillis?.() || 0;
+const dateB = b.date?.toMillis?.() || 0;
+return dateB - dateA;
+});
+
+totalRecords.textContent =
+"Total Records: " + records.length;
+
+if (records.length === 0) {
+
+recordsTable.innerHTML =
+'<tr><td colspan="6">No monitoring records yet.</td></tr>';
+
+return;
+
+}
+
+records.forEach(record => {
+
+const row = document.createElement("tr");
+
+const dateText = record.date?.toDate
+? record.date.toDate().toLocaleDateString()
+: "—";
+
+const values = [
+record.cleaners || "—",
+dateText,
+record.no_rags ?? 0,
+record.no_floorwax ?? 0,
+record.no_sacks ?? 0,
+record.group_who_collaborate || "—"
+];
+
+values.forEach(value => {
+
+const cell = document.createElement("td");
+cell.textContent = String(value);
+row.appendChild(cell);
+
+});
+
+recordsTable.appendChild(row);
+
+});
+
+}, (error) => {
+
+console.error(error);
+
+recordsTable.innerHTML =
+'<tr><td colspan="6">Unable to load records. Check Firebase configuration and rules.</td></tr>';
+
+});
+
+</script>
+
+</body>
+</html>
